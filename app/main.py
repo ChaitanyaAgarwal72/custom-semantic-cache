@@ -20,10 +20,6 @@ app = FastAPI(title="Trademarkia Semantic Search System", lifespan=lifespan)
 
 @app.post("/query")
 async def process_query(request: QueryRequest):
-    """
-    Accepts a natural language query, checks the custom semantic cache, 
-    and returns the result[cite: 42]. Computes and stores on a miss[cite: 52].
-    """
     user_query = request.query
     if not user_query:
         raise HTTPException(status_code=400, detail="Query cannot be empty")
@@ -70,9 +66,6 @@ async def process_query(request: QueryRequest):
 
 @app.get("/cache/stats")
 async def get_cache_stats():
-    """
-    Returns current cache state[cite: 54].
-    """
     stats = semantic_cache.stats
     total = stats["total_entries"]
     hits = stats["hit_count"]
@@ -88,9 +81,6 @@ async def get_cache_stats():
 
 @app.delete("/cache")
 async def flush_cache():
-    """
-    Flushes the cache entirely and resets all stats[cite: 63].
-    """
     semantic_cache.store.clear()
     semantic_cache.stats = {"total_entries": 0, "hit_count": 0, "miss_count": 0}
     return {"message": "Cache successfully flushed and stats reset."}

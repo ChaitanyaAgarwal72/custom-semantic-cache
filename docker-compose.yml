@@ -6,4 +6,6 @@ services:
     container_name: trademarkia-semantic-api
     ports:
       - "8000:8000"
+    volumes:
+      - ./data:/code/data
     restart: unless-stopped
