@@ -78,7 +78,21 @@ The API exposes three primary endpoints:
 > **Note:** On the very first startup, the system will download the dataset and initialize the embedding models and FAISS index into memory.
 
 ### Docker (Production)
-To run the containerized API:
+
+**Option 1 — Docker Compose (recommended):**
+```bash
+docker compose up --build
+```
+To run in detached mode:
+```bash
+docker compose up --build -d
+```
+To stop the container:
+```bash
+docker compose down
+```
+
+**Option 2 — Plain Docker:**
 ```bash
 docker build -t semantic-search-api .
 docker run -p 8000:8000 semantic-search-api
