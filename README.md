@@ -75,9 +75,11 @@ The API exposes three primary endpoints:
    ```bash
    uvicorn app.main:app --reload
    ```
-> **Note:** On the very first startup, the system will download the dataset and initialize the embedding models and FAISS index into memory.
+> **Note:** The `data/` directory (pre-computed embeddings and FAISS index) is committed to this repository. The server starts immediately with no embedding generation step required.
 
 ### Docker (Production)
+
+Because the pre-computed `data/` artifacts are committed to the repository, Docker builds skip the embedding generation step entirely, resulting in fast startup times.
 
 **Option 1 — Docker Compose (recommended):**
 ```bash
